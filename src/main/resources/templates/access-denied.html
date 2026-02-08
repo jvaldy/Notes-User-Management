@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --brown-dark: #6B4423;
+            --brown-medium: #8B5A3C;
+            --brown-light: #A67C52;
+            --orange-primary: #FF8C42;
+            --orange-light: #FFA559;
+            --bg-cream: #FFF8F0;
+            --bg-beige: #F5E6D3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-beige) 0%, var(--bg-cream) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .denied-container {
+            max-width: 600px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .denied-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(107, 68, 35, 0.15);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card-body-custom {
+            padding: 50px 40px;
+        }
+
+        .icon-warning {
+            font-size: 80px;
+            color: var(--orange-primary);
+            margin-bottom: 20px;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        h1 {
+            color: var(--brown-dark);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .error-code {
+            display: inline-block;
+            background: var(--bg-beige);
+            color: var(--brown-medium);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-custom {
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--orange-light) 100%);
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 140, 66, 0.4);
+            color: white;
+        }
+
+        .btn-secondary-custom {
+            background: var(--brown-dark);
+            color: white;
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--brown-medium);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 68, 35, 0.3);
+            color: white;
+        }
+
+        .info-box {
+            background: var(--bg-beige);
+            border-left: 4px solid var(--orange-primary);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .info-box i {
+            color: var(--orange-primary);
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: var(--brown-dark);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+<div class="denied-container">
+    <div class="denied-card">
+        <div class="card-body-custom">
+            <div class="icon-warning">
+                <i class="bi bi-shield-x"></i>
+            </div>
+
+            <div class="error-code">ERROR 403</div>
+
+            <h1>Access Denied</h1>
+
+            <p class="message">
+                You do not have the required permissions to access this page.
+                Please contact an administrator if you believe this is a mistake.
+            </p>
+
+            <div class="button-group">
+                <a th:href="@{/notes}" class="btn-custom btn-primary-custom">
+                    <i class="bi bi-journal-text"></i>
+                    Back to Notes
+                </a>
+
+                <form th:action="@{/logout}" method="post" style="display:inline;">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <button type="submit" class="btn-custom btn-secondary-custom">
+                        <i class="bi bi-box-arrow-right"></i>
+                        Log out
+                    </button>
+                </form>
+            </div>
+
+            <div class="info-box">
+                <i class="bi bi-info-circle-fill"></i>
+                <p>
+                    <strong>Information:</strong> This page is restricted to administrators.
+                    If you need access, please request the appropriate permissions.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
